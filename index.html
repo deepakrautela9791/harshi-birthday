@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Happy 21st Birthday Chhipkali! 🦎💖</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Moving 3D pink background -->
+  <canvas id="bg-3d-canvas" aria-hidden="true"></canvas>
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+    <div class="bg-glow bg-glow-3"></div>
+    <div class="bokeh b1"></div>
+    <div class="bokeh b2"></div>
+    <div class="bokeh b3"></div>
+    <div class="bokeh b4"></div>
+    <div class="bokeh b5"></div>
+  </div>
+
+  <!-- Stage 1: 3D Birthday Cake -->
+  <main id="stage-cake" class="stage active">
+    <button id="btn-sound-toggle" class="sound-toggle" aria-label="Music on/off">🔊 Music on</button>
+    <header class="top-header animate-in delay-1">
+      <div class="badge">💖 20 December • 21st Birthday 🦎</div>
+      <h1 class="hero-title">Happy Birthday, <span class="hero-shimmer">Chhipkali!</span> 🎂</h1>
+      <p id="cake-subtitle" class="subtitle">Neeche tap karo aur asli candles ki tarah <strong>mic mein phoonk maaro</strong> 🌬️🕯️</p>
+    </header>
+
+    <div id="cake-canvas-container" class="cake-container animate-in delay-2" aria-label="3D birthday cake">
+      <div class="drag-hint">💖 Ghumane ke liye slide karo ↻</div>
+    </div>
+
+    <section class="controls-panel glass animate-in delay-3">
+      <div id="blow-guide" class="blow-guide hidden">
+        <span class="blow-guide-emoji">😙💨</span>
+        <span>Muh mic ke paas rakho aur <strong>zor se phoonk maaro</strong>!</span>
+      </div>
+
+      <div class="blow-meter-wrap">
+        <div class="blow-meter-label">
+          <span id="mic-status-text">🎙️ Shuru karne ke liye neeche tap karo</span>
+          <span id="candles-remaining">🕯️ candles jal rahi hain</span>
+        </div>
+        <div class="blow-meter-track">
+          <div id="blow-meter-fill" class="blow-meter-fill"></div>
+        </div>
+      </div>
+
+      <div class="button-row">
+        <button id="btn-enable-mic" class="btn btn-primary">
+          <span class="btn-icon">🎙️</span> Shuru karo aur mic mein phoonk maaro
+        </button>
+      </div>
+    </section>
+
+    <div id="celebration-banner" class="celebration-banner hidden">
+      <div class="banner-emojis">🦎💖🎉</div>
+      <h2>Wish poori ho gayi, Harshi! 💫</h2>
+      <p>Tumhara surprise card unlock ho gaya hai...</p>
+      <button id="btn-next-stage" class="btn btn-primary">Surprise card kholo 🎁 →</button>
+    </div>
+  </main>
+
+  <!-- Stage 2: Scratch-Off Card -->
+  <main id="stage-card" class="stage">
+    <header class="top-header compact">
+      <div class="badge">💖 Special Card for Chhipkali 🦎</div>
+      <h1 class="hero-title">Scratch karke <span class="hero-shimmer">surprise dekho</span> 🎁</h1>
+      <p class="subtitle">Ungli se ghiso aur apni birthday gift dekho ✨</p>
+    </header>
+
+    <div class="card-wrapper">
+      <div class="mystery-card glass">
+        <!-- Revealed Content Underneath -->
+        <div class="card-content">
+          <div class="profile-row">
+            <div class="avatar-ring">
+              <img
+                id="harshita-photo"
+                src="./harshita.jpg"
+                alt="Harshita"
+                onerror="this.style.display='none'; document.getElementById('avatar-fallback').style.display='flex';"
+              />
+              <div id="avatar-fallback" class="avatar-fallback">H</div>
+            </div>
+            <div class="profile-meta">
+              <span class="tag-2017">💖 20 DECEMBER • MERI JAAN KA DIN</span>
+              <h2>Happy 21st Birthday, Harshita! 🦎</h2>
+            </div>
+          </div>
+
+          <!-- Then & Now collage -->
+          <img class="collage" src="./then-now.jpg" alt="Then and Now" />
+
+          <!-- Message from Deepak -->
+          <div class="message-box">
+            <p>
+              Happy 21st Birthday meri Chhipkali! 🦎💖 Tum mere liye sirf best friend nahi, meri jaan ho.
+              Tumhari hansi, tumhara pagalpan aur tumhara saath hi meri sabse badi khushi hai.
+              Ye naya saal tumhare liye khushiyon, success aur dher saari masti se bhara ho! 🎂✨
+            </p>
+            <p class="signature">
+              — Tumhara Deepak ❤️
+            </p>
+          </div>
+
+          <!-- Gift Reveal -->
+          <div class="gift-reveal-box">
+            <div class="gift-label">🎁 TERI BIRTHDAY SURPRISE 💖</div>
+            <div class="gift-title" id="gift-title">Tumhare liye ek special surprise! 🎂✨</div>
+            <div class="gift-code" id="gift-note">Deepak ki taraf se, dher saare pyaar ke saath! ❤️🎉</div>
+          </div>
+        </div>
+
+        <!-- Scratchable foil canvas -->
+        <canvas id="scratch-canvas"></canvas>
+      </div>
+
+      <div class="card-actions">
+        <span id="scratch-progress-text" class="progress-text">✨ Scratch: 0%</span>
+        <div class="action-buttons">
+          <button id="btn-back-cake" class="btn btn-ghost">🎂 Cake pe wapas jao</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+  <script type="module" src="./bg3d.js"></script>
+  <script type="module" src="./cake.js"></script>
+  <script src="./scratch.js"></script>
+</body>
+</html>
